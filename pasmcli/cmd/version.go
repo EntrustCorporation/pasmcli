@@ -29,7 +29,7 @@ var versionCmd = &cobra.Command{
     Use:   "version",
     Short: "Version of Entrust Secrets Vault cli",
     Run: func(cmd *cobra.Command, args []string) {
-        fmt.Println("1.8")
+        fmt.Println("1.9")
     },
 }
 

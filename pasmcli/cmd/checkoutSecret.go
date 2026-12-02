@@ -217,6 +217,12 @@ var checkoutSecretCmd = &cobra.Command{
             params["version"] = version
         }
 
+        // purpose
+        if flags.Changed("purpose") {
+            purpose, _ := flags.GetString("purpose")
+            params["purpose"] = purpose
+        }
+
         // JSONify
         jsonParams, err := json.Marshal(params)
         if (err != nil) {
@@ -359,6 +365,8 @@ func init() {
                                     "by default at $HOMEDIR/vault.data/vault_lease_<id>.txt")
     checkoutSecretCmd.Flags().BoolP("dont-save-lease", "d", false,
                                     "Do not save lease info in a file")
+    checkoutSecretCmd.Flags().StringP("purpose", "p", "",
+                                    "Purpose or reason for checking out the secret")
 
     // mark mandatory fields as required
     checkoutSecretCmd.MarkFlagRequired("boxid")

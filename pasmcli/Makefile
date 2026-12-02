@@ -27,6 +27,7 @@ all:
 	@/usr/bin/cp -r $(PARENTDIR)/getpasswd/ $(WORKSPACE_SRCDIR)/
 	@/usr/bin/cp -r $(PARENTDIR)/cmd/. $(WORKSPACE_SRCDIR)/cmd/
 	@cd $(WORKSPACE_SRCDIR) && $(GOCMD) mod init cli
+	@cd $(WORKSPACE_SRCDIR) && $(GOCMD) mod edit -require=github.com/pelletier/go-toml/v2@v2.4.3  #updating go-toml version because default version has CVEs
 	@cd $(WORKSPACE_SRCDIR) && $(GOCMD) mod tidy
 	@/usr/bin/echo "Compiling pasmcli for Linux..."
 	@cd $(WORKSPACE_SRCDIR) && (env GOOS=linux GOARCH=amd64 $(GOCMD) build -o $(WORKSPACE_BINDIR)/$(PASMCLI_LINUX) $(PASMCLI_MAINGO))
